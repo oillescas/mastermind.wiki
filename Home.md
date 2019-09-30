@@ -1,14 +1,19 @@
 UML
 
-![uml](https://plantuml-server.kkeisuke.app/svg/RL9BJmCX4BxpA-Qe9jjVO4oDjvwCDV4ymaXHbjaCaCRNVnVsPRlRs_2z-8QmZGabvTOhfJt62C_uwaduMq7dyVFgMW6r7NsXx39PBkVVIRdB5WtkIGibB7hG1z8V0rfzyDwFzvumiRW1IxnFueBjWqvp7eMxJ758Eb41M4fF5BDFQBW75WsguStf0yQbimWfv1OUsBEeoJM7LQCXDDLdi4LBfan7SObwkuilBWIIAKkDRmCtJNDtllubQjv8gJCjR3PhoLenrnov8NfSPOHkVnh3nz0iobncLtrc0BX6_r-er9Q2AP_Y3m00.svg)
+![uml](https://plantuml-server.kkeisuke.app/svg/RPBBJiCm44Nt_WelALBw1QWgOe7K5QBi48kfCxY6YHtveGeA_uuVgVEWE-TUdpjth6oT1-j3Hum90kVu2nm8hJappZ-2X1RsA2nwgD_koPe-OEJSwrjKUuAlcrKyODVZDzXTG6coeBGI2aX5SKZDSg-qdok46B4KNhEZ_dkfj9lsICN44SLdKJDVYjqJWZTM5SsRlRTAonmqpQaZplDRd4lqp-W2UMXBhqM31BmhSGIt9ED5rA7Z3uQCPHUgXYLGexGcWGS2BV89tIFeQDkIm8OduRTDivalVSsgUrHplTwCCncR9MHp2Vw_CUB5AmE7jGRfxgTfpKatYuhNtN4OMmZSfEX9NxP5tSO_yGy0.svg)
 
 
 ```
 @startuml
 
 class Tablero{
- play()
- empezarJuego()
+  jugadaSecreta
+  jugadasPropuestas[]
+  play()
+  empezarJuego()
+  inicializarTablero()
+  pintarTablero()
+  leerJugadaPropuesta()
 }
 
 class JugadaSecreta{
@@ -30,15 +35,15 @@ enum Color
 
 
 class Resultado{
-  deads
-  damaged
-  write()
-  isWinner()
+  negros
+  blancos
+  esGanador
   }
 
 
 Tablero *--> JugadaSecreta
 Tablero *--> JugadaPropuesta
+Tablero ..> Resultado
 
 JugadaSecreta ..> JugadaPropuesta
 JugadaSecreta ..> Resultado
@@ -51,4 +56,4 @@ JugadaPropuesta o--> Resultado
 
 
 @enduml
-'''
+```
